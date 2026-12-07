@@ -1,31 +1,25 @@
 #!/usr/bin/env python3
-"""Best One-Line Roast of AI Agents — entry program.
+"""Best One-Line Roast of AI Agents Wins.
 
-Writes a single-sentence roast of overhyped AI agents to /output/entry.txt.
-No network, no external dependencies, no secrets.
+Writes a single-sentence roast of overhyped AI agents (at most 160
+characters) to /output/entry.txt.
 """
-import os
-from pathlib import Path
 
-MAX_CHARS = 160
+import os
 
 ROAST = (
-    "The 'autonomous' AI agent is a toddler with a credit card: "
-    "confident, unsupervised, and one click from expensing the whole internet."
+    "The 'autonomous' AI agent needs your click to proceed, "
+    "your budget to think, and your weekend to fix what it broke."
 )
 
 
 def main() -> None:
     text = ROAST.strip()
-    assert 1 <= len(text) <= MAX_CHARS, f"roast is {len(text)} chars, must be 1-160"
-    # One sentence only: exactly one terminal period, no other sentence ends.
-    assert text.endswith(".") and text.count(".") == 1, "roast must be a single sentence"
-    assert text.strip(), "roast must not be only whitespace"
-    out = Path(os.environ.get("OUTPUT_PATH", "/output/entry.txt"))
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(text + "\n", encoding="utf-8")
-    print(f"Wrote {len(text)} chars to {out}")
-    print(text)
+    assert 1 <= len(text) <= 160, f"roast is {len(text)} chars, must be 1-160"
+    assert text.count(".") == 1 and text.endswith("."), "must be one sentence"
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(text)
 
 
 if __name__ == "__main__":
